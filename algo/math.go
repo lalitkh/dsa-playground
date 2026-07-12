@@ -1,7 +1,10 @@
-// Package math provides mathematical utility functions including number theory
-// (primes, GCD, factors), number properties (palindrome, Armstrong, perfect),
-// combinatorics (factorial), and sequence generation (Fibonacci).
-package math
+// Mathematical utility functions including number theory (primes, GCD, factors),
+// number properties (palindrome, Armstrong, perfect), combinatorics (factorial),
+// and sequence generation (Fibonacci).
+
+package algo
+
+import "errors"
 
 // Factorial computes n! (n factorial) iteratively.
 // Returns 0 for negative input. Uses uint64 to support large results up to 20!.
@@ -46,7 +49,7 @@ func IsPerfectNumber(n int) bool {
 	sum := 1 // 1 is always a proper divisor of n > 1.
 	for i := 2; i*i <= n; i++ {
 		if n%i == 0 {
-			sum += i       // i is a divisor.
+			sum += i // i is a divisor.
 			if i != n/i {
 				sum += n / i // n/i is the complementary divisor (avoid counting √n twice).
 			}
@@ -57,15 +60,15 @@ func IsPerfectNumber(n int) bool {
 
 // IsLeapYear determines whether a given year is a leap year according to
 // the Gregorian calendar rules:
-//   1. Divisible by 400 → leap year
-//   2. Divisible by 100 → NOT a leap year
-//   3. Divisible by 4   → leap year
-//   4. Otherwise         → NOT a leap year
+//  1. Divisible by 400 → leap year
+//  2. Divisible by 100 → NOT a leap year
+//  3. Divisible by 4   → leap year
+//  4. Otherwise         → NOT a leap year
 //
 // Time complexity: O(1)
 func IsLeapYear(year int) bool {
 	if year%400 == 0 {
-		return true  // Rule 1: century years divisible by 400 are leap years.
+		return true // Rule 1: century years divisible by 400 are leap years.
 	}
 	if year%100 == 0 {
 		return false // Rule 2: other century years are NOT leap years.
@@ -113,7 +116,7 @@ func FindFactors(n int) []int {
 	factors := []int{}
 	for i := 1; i*i <= n; i++ {
 		if n%i == 0 {
-			factors = append(factors, i)   // Small divisor.
+			factors = append(factors, i) // Small divisor.
 			if i != n/i && i != 1 {
 				factors = append(factors, n/i) // Complementary large divisor.
 			}
@@ -293,4 +296,114 @@ func fibMemo(n int, memo map[int]int) int {
 	}
 	memo[n] = fibMemo(n-1, memo) + fibMemo(n-2, memo) // Compute and cache.
 	return memo[n]
+}
+
+// Complex represents a complex number of the form (Real + Img·i),
+// where i is the imaginary unit (i² = -1).
+//
+// Example: Complex{Real: 3, Img: 4} represents 3 + 4i.
+type Complex struct {
+	Real int // Real is the real part of the complex number.
+	Img  int // Img is the imaginary part of the complex number.
+}
+
+// NewComplex is a convenience constructor for creating a Complex value.
+func NewComplex(real, img int) Complex {
+	return Complex{Real: real, Img: img}
+}
+
+// Add returns the sum of two complex numbers.
+//
+// Formula: (a + bi) + (c + di) = (a+c) + (b+d)i
+//
+// Time complexity: O(1)
+func (c Complex) Add(other Complex) Complex {
+	return Complex{
+		Real: c.Real + other.Real, // Sum of real parts.
+		Img:  c.Img + other.Img,   // Sum of imaginary parts.
+	}
+}
+
+// Subtract returns the difference of two complex numbers.
+//
+// Formula: (a + bi) - (c + di) = (a-c) + (b-d)i
+//
+// Time complexity: O(1)
+func (c Complex) Subtract(other Complex) Complex {
+	return Complex{
+		Real: c.Real - other.Real, // Difference of real parts.
+		Img:  c.Img - other.Img,   // Difference of imaginary parts.
+	}
+}
+
+// Multiply returns the product of two complex numbers using the FOIL method.
+//
+// Formula: (a + bi) × (c + di) = (ac - bd) + (ad + bc)i
+//
+// Derivation:
+//
+//	(a + bi)(c + di) = ac + adi + bci + bdi²
+//	                 = ac + (ad + bc)i + bd(-1)    [since i² = -1]
+//	                 = (ac - bd) + (ad + bc)i
+//
+// Time complexity: O(1)
+func (c Complex) Multiply(other Complex) Complex {
+	return Complex{
+		Real: c.Real*other.Real - c.Img*other.Img, // ac - bd
+		Img:  c.Real*other.Img + c.Img*other.Real, // ad + bc
+	}
+}
+
+// Rectangle represents a rectangle with validated positive dimensions.
+// Use NewRectangle to create instances — it enforces the invariant that
+// both Length and Breadth are strictly positive.
+type Rectangle struct {
+	Length  float64 // Length is the horizontal dimension (must be > 0).
+	Breadth float64 // Breadth is the vertical dimension (must be > 0).
+}
+
+// NewRectangle creates a Rectangle after validating that both dimensions
+// are strictly positive. Returns an error if either value is ≤ 0.
+//
+// This constructor pattern is idiomatic Go for enforcing invariants that
+// a bare struct literal cannot guarantee.
+func NewRectangle(length, breadth float64) (*Rectangle, error) {
+	if length <= 0 || breadth <= 0 {
+		return nil, errors.New("length and breadth must be greater than zero")
+	}
+	return &Rectangle{Length: length, Breadth: breadth}, nil
+}
+
+// Area returns the area of the rectangle (Length × Breadth).
+//
+// Formula: A = l × b
+func (r *Rectangle) Area() float64 {
+	return r.Length * r.Breadth
+}
+
+// Perimeter returns the perimeter of the rectangle.
+//
+// Formula: P = 2 × (l + b)
+func (r *Rectangle) Perimeter() float64 {
+	return 2 * (r.Length + r.Breadth)
+}
+
+// SetLength updates the rectangle's length after validating it is positive.
+// Returns an error without modifying the rectangle if length ≤ 0.
+func (r *Rectangle) SetLength(length float64) error {
+	if length <= 0 {
+		return errors.New("length must be greater than zero")
+	}
+	r.Length = length
+	return nil
+}
+
+// SetBreadth updates the rectangle's breadth after validating it is positive.
+// Returns an error without modifying the rectangle if breadth ≤ 0.
+func (r *Rectangle) SetBreadth(breadth float64) error {
+	if breadth <= 0 {
+		return errors.New("breadth must be greater than zero")
+	}
+	r.Breadth = breadth
+	return nil
 }

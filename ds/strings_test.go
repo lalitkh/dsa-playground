@@ -1,4 +1,4 @@
-package strings
+package ds
 
 import "testing"
 
@@ -23,8 +23,8 @@ func TestToUpperCase(t *testing.T) {
 
 func TestCountVowelsConsonants(t *testing.T) {
 	tests := []struct {
-		input             string
-		expectedVowels    int
+		input              string
+		expectedVowels     int
 		expectedConsonants int
 	}{
 		{"hello", 2, 3},
@@ -64,7 +64,7 @@ func TestReverseString(t *testing.T) {
 	}
 }
 
-func TestIsPalindrome(t *testing.T) {
+func TestIsStringPalindrome(t *testing.T) {
 	tests := []struct {
 		input    string
 		expected bool
@@ -78,9 +78,9 @@ func TestIsPalindrome(t *testing.T) {
 	}
 
 	for _, tt := range tests {
-		result := IsPalindrome(tt.input)
+		result := IsStringPalindrome(tt.input)
 		if result != tt.expected {
-			t.Errorf("IsPalindrome(%q) = %v; expected %v", tt.input, result, tt.expected)
+			t.Errorf("IsStringPalindrome(%q) = %v; expected %v", tt.input, result, tt.expected)
 		}
 	}
 }

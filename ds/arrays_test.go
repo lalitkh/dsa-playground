@@ -1,4 +1,4 @@
-package arrays
+package ds
 
 import (
 	"reflect"

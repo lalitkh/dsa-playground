@@ -1,6 +1,4 @@
-// Package arrays provides common array/slice manipulation operations including
-// rearrangement, rotation, reversal, merging, and sliding-window computations.
-package arrays
+package ds
 
 // RearrangeArray produces a new slice where result[i] == i if i exists in arr,
 // otherwise result[i] == -1. The original slice is not modified.

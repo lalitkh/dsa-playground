@@ -1,7 +1,7 @@
 // Package algorithms provides common algorithm implementations including
 // sorting (bubble, insertion, selection), searching (linear, binary),
 // and bitwise operations.
-package algorithms
+package algo
 
 // BubbleSort sorts a slice of integers in ascending order using the
 // bubble sort algorithm. It repeatedly steps through the list, compares

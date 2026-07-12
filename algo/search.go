@@ -1,4 +1,4 @@
-package algorithms
+package algo
 
 // LinearSearch scans arr from left to right looking for key.
 // Returns the 0-based index and true if found, or (-1, false) otherwise.

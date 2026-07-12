@@ -1,4 +1,4 @@
-package algorithms
+package algo
 
 // BitwiseResult holds the maximum values found for each bitwise operation
 // (AND, OR, XOR) across all pairs (i, j) where 1 ≤ i < j ≤ n and

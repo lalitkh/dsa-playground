@@ -1,7 +1,4 @@
-// Package strings provides string manipulation utilities including case
-// conversion, character analysis, reversal, palindrome checking, tokenization,
-// and alternate merging.
-package strings
+package ds
 
 import (
 	"strings"
@@ -55,14 +52,14 @@ func ReverseString(s string) string {
 	return string(runes)
 }
 
-// IsPalindrome checks whether a string reads the same forwards and backwards.
+// IsStringPalindrome checks whether a string reads the same forwards and backwards.
 // The comparison is case-sensitive and includes all characters.
 //
 // Examples: "racecar" → true, "hello" → false, "" → true
 //
 // Time complexity:  O(n)
 // Space complexity: O(n) for the rune slice
-func IsPalindrome(s string) bool {
+func IsStringPalindrome(s string) bool {
 	runes := []rune(s)
 	n := len(runes)
 	for i := 0; i < n/2; i++ {
