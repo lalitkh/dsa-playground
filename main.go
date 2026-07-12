@@ -16,6 +16,7 @@ func main() {
 
 	demonstrateLinkedList()
 	demonstrateStack()
+	demonstrateQueue()
 	demonstrateSorting()
 	demonstrateSearch()
 	demonstrateMath()
@@ -76,6 +77,41 @@ func demonstrateStack() {
 		fmt.Printf("Popped from LL: %d\n", val)
 	}
 	fmt.Printf("Stack LL after pop: %v\n", llStack.ToSlice())
+	fmt.Println()
+}
+
+func demonstrateQueue() {
+	fmt.Println("--- Queue Demo ---")
+
+	arrayQueue := datastructures.NewArrayQueue(10)
+	arrayQueue.Enqueue(6)
+	arrayQueue.Enqueue(8)
+	arrayQueue.Enqueue(9)
+	arrayQueue.Enqueue(10)
+
+	fmt.Printf("Array Queue: %v\n", arrayQueue.ToSlice())
+
+	if val, err := arrayQueue.Peek(); err == nil {
+		fmt.Printf("Front element: %d\n", val)
+	}
+
+	if val, err := arrayQueue.Dequeue(); err == nil {
+		fmt.Printf("Dequeued: %d\n", val)
+	}
+	fmt.Printf("Queue after dequeue: %v\n", arrayQueue.ToSlice())
+
+	llQueue := datastructures.NewLinkedListQueue()
+	llQueue.Enqueue(6)
+	llQueue.Enqueue(8)
+	llQueue.Enqueue(4)
+	llQueue.Enqueue(10)
+
+	fmt.Printf("Linked List Queue: %v\n", llQueue.ToSlice())
+
+	if val, err := llQueue.Dequeue(); err == nil {
+		fmt.Printf("Dequeued from LL: %d\n", val)
+	}
+	fmt.Printf("Queue LL after dequeue: %v\n", llQueue.ToSlice())
 	fmt.Println()
 }
 
