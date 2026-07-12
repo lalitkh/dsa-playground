@@ -5,7 +5,7 @@ import (
 
 	"github.com/lalitkh/playground/algorithms"
 	"github.com/lalitkh/playground/arrays"
-	"github.com/lalitkh/playground/datastructures"
+	"github.com/lalitkh/playground/ds"
 	"github.com/lalitkh/playground/geometry"
 	"github.com/lalitkh/playground/math"
 	"github.com/lalitkh/playground/strings"
@@ -29,7 +29,7 @@ func main() {
 func demonstrateLinkedList() {
 	fmt.Println("--- Linked List Demo ---")
 	arr := []int{9, 7, 1, 3}
-	ll := datastructures.NewLinkedList(arr)
+	ll := ds.NewLinkedList(arr)
 
 	fmt.Print("Linked List: ")
 	ll.Display()
@@ -48,7 +48,7 @@ func demonstrateLinkedList() {
 func demonstrateStack() {
 	fmt.Println("--- Stack Demo ---")
 
-	arrayStack := datastructures.NewArrayStack(10)
+	arrayStack := ds.NewArrayStack(10)
 	arrayStack.Push(6)
 	arrayStack.Push(8)
 	arrayStack.Push(9)
@@ -65,7 +65,7 @@ func demonstrateStack() {
 	}
 	fmt.Printf("Stack after pop: %v\n", arrayStack.ToSlice())
 
-	llStack := datastructures.NewLinkedListStack()
+	llStack := ds.NewLinkedListStack()
 	llStack.Push(6)
 	llStack.Push(8)
 	llStack.Push(4)
@@ -83,7 +83,7 @@ func demonstrateStack() {
 func demonstrateQueue() {
 	fmt.Println("--- Queue Demo ---")
 
-	arrayQueue := datastructures.NewArrayQueue(10)
+	arrayQueue := ds.NewArrayQueue(10)
 	arrayQueue.Enqueue(6)
 	arrayQueue.Enqueue(8)
 	arrayQueue.Enqueue(9)
@@ -100,7 +100,7 @@ func demonstrateQueue() {
 	}
 	fmt.Printf("Queue after dequeue: %v\n", arrayQueue.ToSlice())
 
-	llQueue := datastructures.NewLinkedListQueue()
+	llQueue := ds.NewLinkedListQueue()
 	llQueue.Enqueue(6)
 	llQueue.Enqueue(8)
 	llQueue.Enqueue(4)

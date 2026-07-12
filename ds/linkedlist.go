@@ -1,6 +1,6 @@
-// Package datastructures provides fundamental data structure implementations
-// including linked lists and stacks (both array-based and linked-list-based).
-package datastructures
+// Package ds provides fundamental data structure implementations
+// including linked lists, stacks, queues, and trees.
+package ds
 
 import "fmt"
 
